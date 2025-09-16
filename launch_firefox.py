@@ -1,0 +1,24 @@
+import time
+
+from playwright.sync_api import Page,Playwright, expect
+
+
+def test_playwright(playwright:Playwright):
+    browser=playwright.firefox.launch(headless=False)
+    context=browser.new_context()
+    page=context.new_page()
+    page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+
+
+def test_playwright_shortcut(page:Page):
+    page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+def test_locators(page:Page):
+    page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+    page.get_by_label("Username:").fill("rahulshettyacademy")
+    page.get_by_label("Password:").fill("learning123")
+    page.get_by_role("combobox").select_option("Teacher")
+    page.get_by_role("link",name="terms and conditions").click()
+    page.locator("#terms").check()
+    page.get_by_role("button",name="Sign In").click()
+    expect(page.get_by_text("Incorrect username/password.")).to_be_visible()
+    time.sleep(5)
